@@ -1,8 +1,7 @@
-// Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import { createUserWithEmailAndPassword, getAuth, signInWithEmailAndPassword } from "firebase/auth";
 
-// Your web app's Firebase configuration
+// Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyD9-_dhrC_LSdgO7GDIDRm0gSxPGOz_4cc",
   authDomain: "myd3m0app.firebaseapp.com",
@@ -14,6 +13,33 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
+
+// Firebase Authentication
 const auth = getAuth(app)
+
+// Function to login
+export async function loginUser(email, password) {
+  try {
+        const res = await signInWithEmailAndPassword(auth, email, password);
+        console.log('User logged in successfully:', res);
+        return true;
+    } catch (error) {
+        console.error('Firebase registration error:', error.code, error.message);
+    return false;
+  }
+  
+}
+
+//function to register
+export async function registerUser(email, password) {
+    try {
+        const res = await createUserWithEmailAndPassword(auth, email, password);
+        console.log('User registered successfully:', res);
+        return true;
+    } catch (error) {
+        console.error('Error registering user:', error);
+        return false;
+    }
+}
 
 export { app, auth };

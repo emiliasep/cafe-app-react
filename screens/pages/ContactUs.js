@@ -2,18 +2,28 @@ import { StyleSheet, Text, View, TouchableOpacity } from 'react-native'
 import React, { useState } from 'react'
 import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import MapView, { Marker } from 'react-native-maps';
 
 
 const Contact = () => {
 
     const navigation = useNavigation();
-    
-      const handleOut = () => {
+
+    const handleOut = () => {
         navigation.reset({
-    index: 0,
-    routes: [{ name: 'Login' }],
-  });
-};
+            index: 0,
+            routes: [{ name: 'Login' }],
+        });
+    };
+
+    const initial_region = {
+        latitude: 60.2189,
+        longitude: 24.8122,
+        latitudeDelta: 0.01,
+        longitudeDelta: 0.01,
+
+    };
+
 
     return (
         <SafeAreaView style={styles.container}>
@@ -25,19 +35,30 @@ const Contact = () => {
             <Text style={styles.textBold}>You can contact us with the following details:</Text>
 
             <Text style={styles.info}>Email: info@caferose.com</Text>
-            <Text style={styles.info}>Phone: 01 345 6789</Text>
+            <Text style={styles.info}>Phone: 012 345 6789</Text>
 
             <Text style={styles.info}>Address:
-                15 Mainroad
+                15 Mainroad,
                 Your City,
                 12345
 
             </Text>
-            
+
+            <View style={styles.mapContainer}>
+                <MapView style={styles.map} initialRegion={initial_region}>
+                    <Marker
+                        coordinate={{ latitude: 60.2189, longitude: 24.8122 }}
+                        title="Cafe Rose"
+                        description="15 Mainroad"
+                    />
+                </MapView>
+            </View>
+
             <View style={styles.buttonContainer}>
-                    <TouchableOpacity onPress={handleOut} style={styles.button}>
-                      <Text style={styles.buttonText}>Log Out</Text>
-                    </TouchableOpacity>
+
+                <TouchableOpacity onPress={handleOut} style={styles.button}>
+                    <Text style={styles.buttonText}>Log Out</Text>
+                </TouchableOpacity>
             </View>
 
         </SafeAreaView>
@@ -52,7 +73,7 @@ const styles = StyleSheet.create({
         flex: 1,
         alignItems: 'center',
         paddingTop: 50,
-        justifyContent: 'space-between', 
+        justifyContent: 'space-between',
     },
     text: {
         color: 'black',
@@ -62,7 +83,7 @@ const styles = StyleSheet.create({
         marginBottom: 20,
 
     },
-     textBold: {
+    textBold: {
         color: 'black',
         fontWeight: 'bold',
         fontSize: 14,
@@ -75,7 +96,7 @@ const styles = StyleSheet.create({
         color: 'black',
         fontSize: 14,
         padding: 7,
-       
+
     },
     title: {
         fontSize: 25,
@@ -104,4 +125,12 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         marginBottom: 20,
     },
+    mapContainer: {
+        width: '80%',
+
+    },
+    map: {
+        width: '100%',
+        height: 300,
+    }
 })

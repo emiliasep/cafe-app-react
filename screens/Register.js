@@ -1,6 +1,7 @@
-import { StyleSheet, Text, View, Image, KeyboardAvoidingView, TextInput, TouchableOpacity } from 'react-native'
+import { StyleSheet, Text, View, KeyboardAvoidingView, TextInput, TouchableOpacity, Alert } from 'react-native'
 import React, { useState } from 'react'
 import { useNavigation } from '@react-navigation/native';
+import { registerUser } from '../firebase';
 
 const Register = () => {
   const [email, setEmail] = useState('');
@@ -9,15 +10,38 @@ const Register = () => {
 
   const navigation = useNavigation();
 
+  const handleSignUp = async () => {
+    // Basic validation
+    if (!email || !password || !passwordRepeat) {
+      Alert.alert('Error', 'Please fill out all fields.');
+      return;
+    }
+
+    if (password !== passwordRepeat) {
+      Alert.alert('Error', 'Passwords do not match.');
+      return;
+    }
+    if (password.length < 6) {
+    Alert.alert('Error', 'Password must be at least 6 characters long.');
+    return;
+  }
+
+    // Try to register with Firebase
+    const success = await registerUser(email, password);
+    if (success) {
+      Alert.alert('Success', 'Account created successfully!');
+      navigation.replace('MainTabs'); 
+    } else {
+      Alert.alert('Error', 'Could not create account. Try again.');
+    }
+  };
+
+
   const handleLogin = () => {
     // Add real auth logic here later
     navigation.replace('MainTabs');
   };
 
-  const handleSignUp = () => {
-    // Temporary placeholder logic
-    alert(`Sign up\nEmail: ${email}`);
-  };
 
   return (
     <KeyboardAvoidingView
@@ -131,5 +155,6 @@ const styles = StyleSheet.create({
   logoContainer: {
     alignItems: 'center',
     marginBottom: 20,
+    marginTop: 50,
   },
 })

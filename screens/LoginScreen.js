@@ -3,19 +3,26 @@ import React, { useState } from 'react'
 import { useNavigation } from '@react-navigation/native';
 import logo from '../assets/images/CafeRose.png';
 import Header from '../src/components/Header';
+import { loginUser } from '../firebase';
 
 const LoginScreen = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const navigation = useNavigation();
 
-  const handleLogin = () => {
-    // Add real auth logic here later
-    navigation.replace('MainTabs');
-  };
+  
+  const handleLogin = async () => {
+    const success = await loginUser(email, password);
+        if(success) {
+          navigation.replace('MainTabs');
+        
+        } else {
+          alert('Error logging in with your credentials');
+        }
+    }
+
 
   const handleSignUp = () => {
-    // Temporary placeholder logic
     navigation.navigate('Register');;
   };
 
@@ -101,16 +108,16 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     alignItems: 'center',
   },
-  buttonOutline: {
-    backgroundColor: 'white',
-    marginTop: 5,
-    borderColor: '#0782F9',
-    borderWidth: 2,
-  },
   buttonText: {
     color: 'white',
     fontWeight: '700',
     fontSize: 16,
+  },
+ buttonOutline: {
+    backgroundColor: 'white',
+    marginTop: 5,
+    borderColor: '#0782F9',
+    borderWidth: 2,
   },
   buttonOutlineText: {
     color: '#0782F9',
